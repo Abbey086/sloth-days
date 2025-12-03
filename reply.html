@@ -1,0 +1,33 @@
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <script>
+      
+      function dayOfYear(date){
+        //12/13/2020
+        var daysPast = 0;
+        const isLeapYear = (year) => {
+  return ((year % 4 === 0) && (year % 100 !== 0)) || (year % 400 === 0);
+}
+        const month = parseInt(date.substring(0,date.indexOf("/")));
+        const year = parseInt(date.substring(date.lastIndexOf("/")+1,date.lastIndexOf("/")+5));
+        const day = parseInt(date.substring(date.indexOf("/")+1,date.lastIndexOf("/")));
+        const daysinmonth = (m) => {
+          return m == 2 ?(isLeapYear(year)?29:28):(m < 8?(m % 2 == 0? 30: 31):(m % 2 == 0? 31: 30))
+        }
+        for(i =1;i<month;i++){
+          daysPast += daysinmonth(i);
+        }
+        return daysPast + day;
+      }
+   console.log(dayOfYear("12/13/2020"))
+   console.log(dayOfYear("11/16/2020"))
+   console.log(dayOfYear("1/9/2019"))
+   console.log(dayOfYear("3/1/2004"))
+   console.log(dayOfYear("12/31/2000"))
+   console.log(dayOfYear("12/31/2019"))
+  </script>
+  </body>
+</html>
